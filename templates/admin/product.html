@@ -1,0 +1,47 @@
+{% extends 'admin/base.html' %}
+{% block title %}{{ t('Edit product' if entry else 'Add product') }}{% endblock %}
+{% block admin_content %}
+<h1>{{ t('Edit product' if entry else 'Add product') }}</h1>
+{% if entry and entry.visible and entry.stock %}
+<p><a href="{{ url_for('product', slug=entry.slug) }}">{{ t('View product page') }}</a></p>
+{% endif %}
+{% if saved %}<p class="notice" role="status">{{ t('Product saved.') }}</p>{% endif %}
+{% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
+<form method="post" class="form" action="{{ url_for('admin.product', product_id=entry.id) if entry else url_for('admin.product') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {% if entry %}<input type="hidden" name="revision" value="{{ entry.revision }}">{% endif %}
+    <label for="name">{{ t('English name') }}</label>
+    <input id="name" name="name" maxlength="100" value="{{ values.name }}" required>
+    <label for="description">{{ t('English description') }}</label>
+    <textarea id="description" name="description" rows="4" maxlength="2000" required>{{ values.description }}</textarea>
+    <p id="translation-hint">{{ t('Optional. The English text is shown if these fields are empty.') }}</p>
+    <label for="name_zh">{{ t('Traditional Chinese name') }}</label>
+    <input id="name_zh" name="name_zh" maxlength="100" lang="zh-Hant" aria-describedby="translation-hint" value="{{ values.name_zh }}">
+    <label for="description_zh">{{ t('Traditional Chinese description') }}</label>
+    <textarea id="description_zh" name="description_zh" rows="4" maxlength="2000" lang="zh-Hant" aria-describedby="translation-hint">{{ values.description_zh }}</textarea>
+    <label for="category">{{ t('Category') }}</label>
+    <select id="category" name="category" required>
+        <option value="">{{ t('Select a category') }}</option>
+        {% for key, label in categories.items() %}
+        <option value="{{ key }}" {% if values.category == key %}selected{% endif %}>{{ t(label) }}</option>
+        {% endfor %}
+    </select>
+    <label for="price">{{ t('Price') }}, {{ currency }}</label>
+    <input id="price" name="price" inputmode="decimal" maxlength="12" value="{{ values.price }}" required>
+    <label for="stock">{{ t('Stock quantity') }}</label>
+    <input id="stock" name="stock" type="number" min="0" max="9999" step="1" value="{{ values.stock }}" required>
+    <label for="image">{{ t('Photo') }}</label>
+    <select id="image" name="image">
+        <option value="">{{ t('No photo') }}</option>
+        {% for photo in photos %}
+        <option value="{{ photo }}" {% if values.image == photo %}selected{% endif %}>{{ photo }}</option>
+        {% endfor %}
+    </select>
+    <label for="visible">{{ t('Visibility') }}</label>
+    <select id="visible" name="visible">
+        <option value="1" {% if values.visible == '1' %}selected{% endif %}>{{ t('Visible') }}</option>
+        <option value="0" {% if values.visible == '0' %}selected{% endif %}>{{ t('Hidden') }}</option>
+    </select>
+    <button type="submit">{{ t('Save') }}</button>
+</form>
+{% endblock %}

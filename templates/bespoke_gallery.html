@@ -1,0 +1,37 @@
+{% set columns = [
+    [
+        ('meridian-bench', 'wide', 'meridian-watch', 'Meridian watch', 'Green-dial watch on a walnut workbench'),
+        ('contour-portrait', 'tall', 'contour-ring', 'Contour ring', 'A woman wearing a sculptural gold-tone ring'),
+        ('contour-ring', 'wide', 'contour-ring', 'Contour in gold', 'Open wave-shaped gold-tone ring on burgundy velvet'),
+        ('contour-sketch', 'wide', 'contour-ring', 'Contour sketch', 'Gold-tone ring beside its pencil outline'),
+    ], [
+        ('meridian-dial', 'square', 'meridian-watch', 'Meridian dial', 'Close-up of a sea-green dial in a rounded steel case'),
+        ('meridian-portrait', 'tall', 'meridian-watch', 'Meridian on the wrist', 'A man in charcoal tailoring wearing the green-dial watch'),
+        ('fold-overhead', 'square', 'fold-cuff', 'Fold cuff', 'Folded silver-tone cuff on olive velvet'),
+    ], [
+        ('fold-cuff', 'tall', 'fold-cuff', 'Fold in silver', 'Open silver-tone cuff with a diagonal fold on dark stone'),
+        ('fold-portrait', 'tall', 'fold-cuff', 'Fold on the wrist', 'A woman in ivory silk wearing the folded cuff'),
+        ('ivory-watch-portrait', 'square', 'ivory-step-watch', 'Ivory Step watch', 'A man adjusting a slim rectangular watch with an ivory dial'),
+    ],
+] %}
+<section class="home-section bespoke-section" aria-labelledby="bespoke-gallery">
+    <div class="section-heading">
+        <h2 id="bespoke-gallery">{{ t('Bespoke gallery') }}</h2>
+        <a href="{{ url_for('custom_order') }}">{{ t('Ask about a custom piece') }} <span aria-hidden="true">→</span></a>
+    </div>
+    <p class="bespoke-intro">{{ t('Design concepts for a custom piece. Choose an example to start your enquiry.') }}</p>
+    <div class="bespoke-gallery">
+        {% for column in columns %}
+        <div class="bespoke-column">
+            {% for image, shape, design, caption, description in column %}
+            <a class="bespoke-piece" href="{{ url_for('custom_order', design=design) }}">
+                <img class="bespoke-photo bespoke-photo--{{ shape }}"
+                     src="{{ url_for('static', filename='bespoke/' ~ image ~ '.webp') }}"
+                     alt="{{ t(description) }}" loading="lazy" decoding="async">
+                <span class="bespoke-caption">{{ t(caption) }} <span aria-hidden="true">→</span></span>
+            </a>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+</section>

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}{{ t('Bespoke watches & jewellery') }}{% endblock %}
+{% block main_class %}home{% endblock %}
+{% block content %}
+<section class="hero" aria-labelledby="bespoke-title">
+    <div class="hero-copy">
+        <h1 id="bespoke-title">{{ t('Bespoke watches & jewellery') }}</h1>
+        <p>{{ t('Tell us what you have in mind. We’ll discuss the design with you, then provide a quote and an estimated production time.') }}</p>
+        <div class="actions">
+            <a class="button" href="{{ url_for('custom_order') }}">{{ t('Ask about a custom piece') }}</a>
+            <a href="#bespoke-gallery">{{ t('Explore design ideas') }}</a>
+        </div>
+    </div>
+    <figure class="hero-figure">
+        {% if 'cover.webp' in photos %}
+        <img class="hero-media" src="{{ url_for('static', filename='img/cover.webp') }}" alt="" fetchpriority="high">
+        {% else %}
+        <img class="hero-media" src="{{ url_for('static', filename='decor/bespoke-cover.webp') }}"
+             alt="{{ t('Three watches with leather straps, a ring, a necklace and a bracelet') }}"
+             width="1536" height="1024" fetchpriority="high">
+        <figcaption>{{ t('Design ideas for bespoke orders') }}</figcaption>
+        {% endif %}
+    </figure>
+</section>
+{% include 'bespoke_gallery.html' %}
+{% if products %}
+<section class="home-section" aria-labelledby="home-catalogue">
+    <div class="section-heading">
+        <h2 id="home-catalogue">{{ t('Catalogue') }}</h2>
+        <a href="{{ url_for('catalog') }}">{{ t('View all') }}</a>
+    </div>
+    {% include 'products.html' %}
+</section>
+{% endif %}
+{% endblock %}

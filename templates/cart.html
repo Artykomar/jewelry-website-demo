@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}{{ t('Cart') }}{% endblock %}
+{% block content %}
+<h1>{{ t('Cart') }}</h1>
+{% if adjusted %}
+<p class="notice" role="status">{{ t('Your cart was updated to reflect current availability.') }}</p>
+{% endif %}
+{% for message in get_flashed_messages() %}
+<p class="notice" role="status">{{ t(message) }}</p>
+{% endfor %}
+{% if items %}
+<ul class="cart-items">
+    {% for item, quantity in items %}
+    {% set name = product_text(item, 'name') %}
+    <li class="cart-item">
+        {% if item.image in photos %}
+        <img class="product-media" src="{{ url_for('static', filename='img/' ~ item.image) }}" alt="" loading="lazy">
+        {% else %}
+        <div class="product-media photo-preset" aria-hidden="true"></div>
+        {% endif %}
+        <div class="cart-piece">
+            <a href="{{ url_for('product', slug=item.slug) }}">{{ name }}</a>
+            <span>{{ t('{price} each').format(price=item.price_kopecks | money) }}</span>
+        </div>
+        <div class="cart-actions">
+            <form class="cart-quantity" method="post" action="{{ url_for('update_cart', product_id=item.id) }}"
+                  aria-label="{{ t('Quantity for {name}').format(name=name) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <span>{{ t('Quantity') }}</span>
+                <button type="submit" name="quantity" value="{{ quantity - 1 }}"
+                        aria-label="{{ t('Decrease quantity for {name}').format(name=name) }}"{% if quantity <= 1 %} disabled{% endif %}>−</button>
+                <span class="cart-quantity-value">{{ quantity }}</span>
+                <button type="submit" name="quantity" value="{{ quantity + 1 }}"
+                        aria-label="{{ t('Increase quantity for {name}').format(name=name) }}"{% if quantity >= item.stock %} disabled{% endif %}>+</button>
+            </form>
+            <form method="post" action="{{ url_for('update_cart', product_id=item.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="hidden" name="quantity" value="0">
+                <button type="submit" class="text-button" aria-label="{{ t('Remove {name}').format(name=name) }}">{{ t('Remove') }}</button>
+            </form>
+        </div>
+        <strong class="cart-line-total">{{ (item.price_kopecks * quantity) | money }}</strong>
+    </li>
+    {% endfor %}
+</ul>
+<p class="cart-total"><strong>{{ t('Subtotal') }}</strong> <strong>{{ total | money }}</strong></p>
+<div class="cart-checkout">
+    <button type="button" disabled aria-describedby="payment-status">{{ t('Buy') }}</button>
+    <p id="payment-status">{{ t('Online payment is not available yet.') }}</p>
+</div>
+{% else %}
+<p>{{ t('Your cart is empty.') }}</p>
+{% endif %}
+<a{% if not items %} class="button"{% endif %} href="{{ url_for('catalog') }}">{{ t('Continue shopping') }}</a>
+{% endblock %}

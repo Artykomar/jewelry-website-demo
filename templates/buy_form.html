@@ -1,0 +1,4 @@
+<form class="buy-form" method="post" action="{{ url_for('update_cart', product_id=item.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button type="submit"{% if request.endpoint != 'product' %} aria-label="{{ t('Buy {name}').format(name=product_text(item, 'name')) }}"{% endif %}>{{ t('Buy') }}</button>
+</form>

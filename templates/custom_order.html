@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}{{ t('Bespoke and product enquiries') }}{% endblock %}
+{% block content %}
+<div class="order-layout">
+    <div class="order-copy">
+        <h1>{{ t('Bespoke and product enquiries') }}</h1>
+        {% if not sent %}
+        <p class="order-intro">{{ t('Share your idea for a bespoke piece, or ask us about a watch or a piece of jewellery in the catalogue.') }}</p>
+        {% endif %}
+    </div>
+    <div class="enquiry-panel">
+        {% if sent %}
+            <p class="notice" role="status">{{ t('Enquiry received. We’ll contact you using the details you provided.') }}</p>
+        {% else %}
+            {% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
+            <form method="post" class="form" action="{{ url_for('custom_order') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="hidden" name="submission_id" value="{{ submission_id }}">
+                {% with description_label = 'Enquiry details' %}
+                    {% include 'order_fields.html' %}
+                {% endwith %}
+                <p>{{ t('We need these details to reply to your enquiry. Our staff and hosting providers may handle them for this purpose.') }}
+                {% if config.PRIVACY_EMAIL %}
+                    {{ t('To request access to or correction of your data, email') }}
+                    <a href="mailto:{{ config.PRIVACY_EMAIL }}">{{ config.PRIVACY_EMAIL }}</a>.
+                {% endif %}</p>
+                <button type="submit">{{ t('Send enquiry') }}</button>
+            </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

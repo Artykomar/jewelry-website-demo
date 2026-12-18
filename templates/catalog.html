@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}{{ t('Catalogue') }}{% endblock %}
+{% block content %}
+<header class="catalog-heading">
+    <h1>{{ t('Catalogue') }}</h1>
+    <nav class="filters" aria-label="{{ t('Catalogue categories') }}">
+        <a href="{{ url_for('catalog') }}" {% if not category %}aria-current="page"{% endif %}>{{ t('All pieces') }}</a>
+        {% for key, name in categories.items() %}
+        <a href="{{ url_for('catalog', category=key) }}" {% if category == key %}aria-current="page"{% endif %}>{{ t(name) }}</a>
+        {% endfor %}
+    </nav>
+</header>
+{% include 'products.html' %}
+{% endblock %}

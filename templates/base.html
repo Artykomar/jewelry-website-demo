@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ t('Jewellery studio') }}{% endblock %}{% if workshop.workshop_name %} · {{ workshop.workshop_name }}{% endif %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+</head>
+<body class="site-frame">
+    <header class="site-header">
+        <div class="container header-row">
+            <a class="brand" href="{{ url_for('index') }}">{% if workshop.logo and workshop.logo in photos %}<img src="{{ url_for('static', filename='img/' ~ workshop.logo) }}" alt="{{ workshop.workshop_name or t('Jewellery studio') }}">{% else %}{{ workshop.workshop_name or t('Jewellery studio') }}{% endif %}</a>
+            <nav class="main-nav" aria-label="{{ t('Main navigation') }}">
+                <a href="{{ url_for('catalog') }}" {% if request.endpoint in ('catalog', 'product') %}aria-current="true"{% endif %}>{{ t('All pieces') }}</a>
+                <a href="{{ url_for('custom_order') }}" {% if request.endpoint == 'custom_order' %}aria-current="page"{% endif %}>{{ t('Bespoke') }}</a>
+                <a href="{{ url_for('cart') }}" {% if request.endpoint == 'cart' %}aria-current="page"{% endif %}>{{ t('Cart') }}</a>
+            </nav>
+            <nav class="language-switch" aria-label="{{ t('Language') }}">
+                {% for code, label in languages.items() %}
+                <a href="{{ language_url(code) }}" lang="{{ code }}" hreflang="{{ code }}" {% if lang == code %}aria-current="true"{% endif %}>{{ label }}</a>
+                {% endfor %}
+            </nav>
+        </div>
+    </header>
+    <aside class="cookie-notice" aria-label="{{ t('Cookie notice') }}" hidden>
+        <div class="container cookie-row">
+            <p>{{ t('We use essential cookies for your cart, form security and staff sign-in.') }}</p>
+            <button type="button" id="dismiss-cookies">{{ t('Got it') }}</button>
+        </div>
+    </aside>
+    <main class="container {% block main_class %}{% endblock %}" tabindex="-1">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <div class="container footer-content">
+            {% if config.PRODUCTION %}
+            <div class="company-details">
+                <div><strong lang="en">{{ config.SELLER_NAME }}</strong></div>
+                <div><strong lang="zh-Hant">{{ config.SELLER_NAME_ZH }}</strong></div>
+                <div>{{ t('Business Registration No.') }} {{ config.SELLER_REGISTRATION }}</div>
+                <address>{{ config.SELLER_ADDRESS_ZH if lang == 'zh-Hant' else config.SELLER_ADDRESS }}</address>
+            </div>
+            {% elif workshop.legal_name or workshop.address %}
+            <div class="company-details">
+                {% if workshop.legal_name %}<strong>{{ workshop.legal_name }}</strong>{% endif %}
+                {% if workshop.address %}<address>{{ workshop.address }}</address>{% endif %}
+            </div>
+            {% endif %}
+            <details class="cookie-info">
+                <summary>{{ t('Cookies') }}</summary>
+                <p>{{ t('A session cookie remembers your cart, secures forms and keeps staff signed in. Preference cookies remember your language and whether you dismissed this notice for up to 180 days.') }}</p>
+                <button type="button" class="text-button" id="reset-cookies" hidden>{{ t('Show cookie notice again') }}</button>
+            </details>
+        </div>
+    </footer>
+    <script defer src="{{ url_for('static', filename='js/cookies.js') }}"></script>
+</body>
+</html>

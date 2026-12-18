@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}{{ t(error_title) }}{% endblock %}
+{% block content %}
+<div class="request-error">
+    <h1>{{ t(error_title) }}</h1>
+    {% if retry_url %}<a class="button" href="{{ retry_url }}">{{ t('Reopen record') }}</a>{% else %}
+    <a class="button" href="{{ url_for('index') }}">{{ t('Back to the homepage') }}</a>
+    {% endif %}
+</div>
+{% endblock %}

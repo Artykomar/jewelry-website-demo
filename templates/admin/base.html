@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="admin-bar">
+    <nav aria-label="{{ t('Administration') }}">
+        <a href="{{ url_for('admin.orders') }}">{{ t('Order journal') }}</a>
+        <a href="{{ url_for('admin.products') }}">{{ t('Products') }}</a>
+        <a href="{{ url_for('admin.settings') }}">{{ t('Store settings') }}</a>
+    </nav>
+    <form method="post" action="{{ url_for('admin.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit" class="text-button">{{ t('Sign out') }}</button>
+    </form>
+</div>
+{% block admin_content %}{% endblock %}
+{% endblock %}

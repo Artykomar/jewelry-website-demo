@@ -1,0 +1,18 @@
+<div class="products">
+    {% for item in products %}
+    <article class="product-card">
+        <a href="{{ url_for('product', slug=item.slug) }}">
+            {% if item.image in photos %}
+            <img class="product-media" src="{{ url_for('static', filename='img/' ~ item.image) }}" alt="" loading="lazy">
+            {% else %}
+            <div class="product-media photo-preset" aria-hidden="true"></div>
+            {% endif %}
+            <span>{{ product_text(item, 'name') }}</span>
+        </a>
+        <p>{{ item.price_kopecks | money }}</p>
+        {% include 'buy_form.html' %}
+    </article>
+    {% else %}
+    <p>{{ t('No products in this category yet.') }}</p>
+    {% endfor %}
+</div>

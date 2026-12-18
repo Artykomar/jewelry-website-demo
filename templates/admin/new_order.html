@@ -1,0 +1,11 @@
+{% extends 'admin/base.html' %}
+{% block title %}{{ t('Add order') }}{% endblock %}
+{% block admin_content %}
+<h1>{{ t('Add order') }}</h1>
+{% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
+<form method="post" class="form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {% include 'order_fields.html' %}
+    <button type="submit">{{ t('Add order') }}</button>
+</form>
+{% endblock %}

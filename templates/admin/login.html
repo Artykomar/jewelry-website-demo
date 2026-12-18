@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}{{ t('Staff sign-in') }}{% endblock %}
+{% block content %}
+<h1>{{ t('Staff sign-in') }}</h1>
+{% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
+<form method="post" class="form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="username">{{ t('Username') }}</label>
+    <input id="username" name="username" autocomplete="username" maxlength="100" required>
+    <label for="password">{{ t('Password') }}</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+    <button type="submit">{{ t('Sign in') }}</button>
+</form>
+{% endblock %}

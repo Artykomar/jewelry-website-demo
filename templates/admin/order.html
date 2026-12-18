@@ -1,0 +1,29 @@
+{% extends 'admin/base.html' %}
+{% block title %}{{ t('Order') }} {{ entry.id }}{% endblock %}
+{% block admin_content %}
+<h1>{{ t('Order') }} #{{ entry.id }}</h1>
+<dl class="order-summary">
+    <dt>{{ t('Customer') }}</dt><dd>{{ entry.customer }}</dd>
+    <dt>{{ t('Contact') }}</dt><dd>{{ entry.contact }}</dd>
+    <dt>{{ t('Description') }}</dt><dd class="description">{{ entry.description }}</dd>
+</dl>
+{% if saved %}<p class="notice" role="status">{{ t('Changes saved.') }}</p>{% endif %}
+{% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
+<form method="post" class="form" action="{{ url_for('admin.order', order_id=entry.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="revision" value="{{ entry.revision }}">
+    <label for="status">{{ t('Status') }}</label>
+    <select id="status" name="status">
+        {% for key, name in statuses.items() %}
+        <option value="{{ key }}" {% if values.status == key %}selected{% endif %}>{{ t(name) }}</option>
+        {% endfor %}
+    </select>
+    <label for="due_date">{{ t('Due date') }}</label>
+    <input id="due_date" name="due_date" type="date" value="{{ values.due_date }}">
+    <label for="price">{{ t('Total') }}, {{ currency }}</label>
+    <input id="price" name="price" inputmode="decimal" maxlength="12" value="{{ values.price }}">
+    <label for="deposit">{{ t('Deposit') }}, {{ currency }}</label>
+    <input id="deposit" name="deposit" inputmode="decimal" maxlength="12" value="{{ values.deposit }}">
+    <button type="submit">{{ t('Save') }}</button>
+</form>
+{% endblock %}

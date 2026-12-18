@@ -1,0 +1,6 @@
+<label for="customer">{{ t('Name') }}</label>
+<input id="customer" name="customer" maxlength="100" value="{{ values.get('customer', '') }}" autocomplete="name" required>
+<label for="contact">{{ t('Phone or email') }}</label>
+<input id="contact" name="contact" maxlength="150" value="{{ values.get('contact', '') }}" required>
+<label for="description">{{ t(description_label | default('Description')) }}</label>
+<textarea id="description" name="description" rows="5" maxlength="2000" required>{{ values.get('description', '') }}</textarea>

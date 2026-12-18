@@ -1,0 +1,27 @@
+{% extends 'admin/base.html' %}
+{% block title %}{{ t('Products') }}{% endblock %}
+{% block admin_content %}
+<h1>{{ t('Products') }}</h1>
+{% if saved %}<p class="notice" role="status">{{ t('Product saved.') }}</p>{% endif %}
+<p><a class="button" href="{{ url_for('admin.product') }}">{{ t('Add product') }}</a></p>
+{% if entries %}
+<div class="table-wrap" tabindex="0" role="region" aria-label="{{ t('Product list') }}">
+    <table>
+        <thead><tr><th scope="col">{{ t('Name') }}</th><th scope="col">{{ t('Category') }}</th><th scope="col">{{ t('Price') }}</th><th scope="col">{{ t('Stock quantity') }}</th><th scope="col">{{ t('Visibility') }}</th></tr></thead>
+        <tbody>
+            {% for entry in entries %}
+            <tr>
+                <td><a href="{{ url_for('admin.product', product_id=entry.id) }}">{{ product_text(entry, 'name') }}</a></td>
+                <td>{{ t(categories[entry.category]) }}</td>
+                <td>{{ entry.price_kopecks | money }}</td>
+                <td>{{ entry.stock }}</td>
+                <td>{{ t('Visible' if entry.visible else 'Hidden') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p>{{ t('There are no products yet.') }}</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'admin/base.html' %}
+{% block title %}{{ t('Order journal') }}{% endblock %}
+{% block admin_content %}
+<h1>{{ t('Enquiries and orders') }}</h1>
+<p><a class="button" href="{{ url_for('admin.new_order') }}">{{ t('Add order') }}</a></p>
+{% if entries %}
+<div class="table-wrap" tabindex="0" role="region" aria-label="{{ t('Order list') }}">
+    <table aria-label="{{ t('Order list') }}">
+        <thead><tr><th scope="col">{{ t('Number') }}</th><th scope="col">{{ t('Customer') }}</th><th scope="col">{{ t('Source') }}</th><th scope="col">{{ t('Status') }}</th><th scope="col">{{ t('Due date') }}</th></tr></thead>
+        <tbody>
+            {% for entry in entries %}
+            <tr>
+                <td><a href="{{ url_for('admin.order', order_id=entry.id) }}">#{{ entry.id }}</a></td>
+                <td>{{ entry.customer }}</td>
+                <td>{{ t('Website' if entry.source == 'website' else 'Manual') }}</td>
+                <td>{{ t(statuses[entry.status]) }}</td>
+                <td>{{ entry.due_date or '—' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% if last_page > 1 %}
+<nav class="actions" aria-label="{{ t('Order pages') }}">
+    {% if page > 1 %}<a rel="prev" href="{{ url_for('admin.orders', page=page - 1) }}">{{ t('Previous page') }}</a>{% endif %}
+    <span>{{ t('Page {page} of {total}').format(page=page, total=last_page) }}</span>
+    {% if page < last_page %}<a rel="next" href="{{ url_for('admin.orders', page=page + 1) }}">{{ t('Next page') }}</a>{% endif %}
+</nav>
+{% endif %}
+{% else %}
+<p>{{ t('There are no orders yet.') }}</p>
+{% endif %}
+{% endblock %}

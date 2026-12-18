@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}{{ product_text(item, 'name') }}{% endblock %}
+{% block content %}
+<p class="breadcrumb"><a href="{{ url_for('catalog') }}">{{ t('Catalogue') }}</a> <span aria-hidden="true">/</span> <a href="{{ url_for('catalog', category=item.category) }}">{{ t(categories[item.category]) }}</a></p>
+<article class="product-detail">
+    {% if item.image in photos %}
+    <img class="product-media" src="{{ url_for('static', filename='img/' ~ item.image) }}" alt="{{ product_text(item, 'name') }}">
+    {% else %}
+    <div class="product-media photo-preset" aria-hidden="true"></div>
+    {% endif %}
+    <div>
+        <h1>{{ product_text(item, 'name') }}</h1>
+        <p class="price">{{ item.price_kopecks | money }}</p>
+        <p class="description">{{ product_text(item, 'description') }}</p>
+        {% include 'buy_form.html' %}
+    </div>
+</article>
+{% endblock %}
